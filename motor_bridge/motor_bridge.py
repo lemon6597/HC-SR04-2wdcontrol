@@ -60,7 +60,7 @@ class MotorBridge(Node):
     def cmd_vel_callback(self, msg):
 
         vx = msg.linear.x
-        wz = msg.angular.z
+        wz = -msg.angular.z
 
         # Differential drive kinematics
         left_speed = vx - wz * self.wheel_base / 2.0
