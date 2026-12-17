@@ -16,8 +16,8 @@ class MotorBridge(Node):
         self.declare_parameter('port', '/dev/ttyACM0')
         self.declare_parameter('baud', 115200)
         self.declare_parameter('wheel_base', 0.30)
-        self.declare_parameter('max_linear_speed', 0.50)
-        self.declare_parameter('pwm_max', 180)
+        self.declare_parameter('max_linear_speed', 0.5)
+        self.declare_parameter('pwm_max', 255)
         self.declare_parameter('cmd_timeout', 0.5)
 
         port = self.get_parameter('port').value

@@ -31,11 +31,11 @@ class ObstacleAvoidance(Node):
         # --------------------
         # Velocity settings
         # --------------------
-        self.forward_speed = 0.25
-        self.slow_speed = 0.15
+        self.forward_speed = 0.30
+        self.slow_speed = 0.28
 
-        self.turn_speed = 1.5
-        self.steer_speed = 0.8
+        self.turn_speed = 2.0
+        self.steer_speed = 0.3
 
         # --------------------
         # Timing settings
@@ -196,12 +196,12 @@ class ObstacleAvoidance(Node):
         if now >= self.next_wander_time:
 
             self.wander_angular = random.choice([
-                -0.6,
                 -0.3,
+                -0.15,
                  0.0,
                  0.0,
-                 0.3,
-                 0.6
+                 0.15,
+                 0.3
             ])
 
             self.next_wander_time = (

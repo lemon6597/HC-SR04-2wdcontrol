@@ -14,7 +14,7 @@ def generate_launch_description():
             'baud': 115200,
             'wheel_base': 0.26,
             'max_linear_speed': 0.50,
-            'pwm_max': 180,
+            'pwm_max': 255,
             'cmd_timeout': 0.5
         }]
     )
