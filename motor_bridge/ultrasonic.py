@@ -15,7 +15,7 @@ class Ultrasonic:
 
         self.sensor_names = [
             'front',
-            'back',
+            # 'back',
             'left',
             'right'
         ]
@@ -90,7 +90,7 @@ class Ultrasonic:
 
         parts = line.split(',')
 
-        if len(parts) != 5:
+        if len(parts) != 4:
             return
 
         try:

@@ -23,7 +23,7 @@ class ObstacleAvoidance(Node):
         self.side_threshold = 0.25
         self.side_emergency = 0.12
 
-        self.back_threshold = 0.20
+        # self.back_threshold = 0.20
 
         # Hysteresis
         self.front_clear = 0.60
@@ -52,7 +52,7 @@ class ObstacleAvoidance(Node):
         # --------------------
         self.sensor_names = [
             'front',
-            'back',
+            # 'back',
             'left',
             'right'
         ]
@@ -217,15 +217,15 @@ class ObstacleAvoidance(Node):
             return False
 
         front = self.distances['front']
-        back = self.distances['back']
+        # back = self.distances['back']
         left = self.distances['left']
         right = self.distances['right']
 
         if front <= self.front_emergency:
             return False
 
-        if back <= self.back_threshold:
-            return False
+        # if back <= self.back_threshold:
+        #     return False
 
         if min(left, right) <= self.side_emergency:
             return False
@@ -277,7 +277,7 @@ class ObstacleAvoidance(Node):
             return
 
         front = self.distances['front']
-        back = self.distances['back']
+        # back = self.distances['back']
         left = self.distances['left']
         right = self.distances['right']
 
@@ -391,11 +391,6 @@ class ObstacleAvoidance(Node):
         # 7. Obstacle on left
         if left <= self.side_threshold:
 
-            if back <= self.back_threshold:
-
-                self.stop()
-                return
-
             self.set_state('WANDER')
 
             self.publish_velocity(
@@ -407,11 +402,6 @@ class ObstacleAvoidance(Node):
 
         # 8. Obstacle on right
         if right <= self.side_threshold:
-
-            if back <= self.back_threshold:
-
-                self.stop()
-                return
 
             self.set_state('WANDER')
 
@@ -434,8 +424,8 @@ class ObstacleAvoidance(Node):
         if angular < 0.0 and right <= 0.40:
             angular = 0.0
 
-        if back <= self.back_threshold:
-            angular = 0.0
+        # if back <= self.back_threshold:
+        #     angular = 0.0
 
         if angular == 0.0:
 

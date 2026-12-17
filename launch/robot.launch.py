@@ -12,7 +12,7 @@ def generate_launch_description():
         parameters=[{
             'port': '/dev/ttyACM0',
             'baud': 115200,
-            'wheel_base': 0.30,
+            'wheel_base': 0.26,
             'max_linear_speed': 0.50,
             'pwm_max': 180,
             'cmd_timeout': 0.5
